@@ -205,6 +205,55 @@ Variants {
         }
 
         Loader {
+            id: mediaLoader
+
+            readonly property int mediaBarZone: Visibilities.bars.get(win.modelData.name)?.exclusiveZone ?? (Tokens.sizes.bar.innerWidth + Math.max(Tokens.padding.small, Config.border.thickness))
+            readonly property int mediaBaseMargin: Tokens.padding.extraLargeIncreased
+
+            asynchronous: true
+            active: Config.background.desktopMedia.enabled
+
+            anchors.margins: mediaBaseMargin
+            anchors.leftMargin: Config.bar.position === "left" ? mediaBaseMargin + mediaBarZone : mediaBaseMargin
+            anchors.rightMargin: Config.bar.position === "right" ? mediaBaseMargin + mediaBarZone : mediaBaseMargin
+            anchors.topMargin: Config.bar.position === "top" ? mediaBaseMargin + mediaBarZone : mediaBaseMargin
+            anchors.bottomMargin: Config.bar.position === "bottom" ? mediaBaseMargin + mediaBarZone : mediaBaseMargin
+
+            anchors.horizontalCenterOffset: {
+                if (Config.bar.position === "left") return mediaBarZone / 2;
+                if (Config.bar.position === "right") return -mediaBarZone / 2;
+                return 0;
+            }
+
+            anchors.verticalCenterOffset: {
+                if (Config.bar.position === "top") return mediaBarZone / 2;
+                if (Config.bar.position === "bottom") return -mediaBarZone / 2;
+                return 0;
+            }
+
+            state: Config.background.desktopMedia.position
+            states: [
+                State { name: "top-left"; AnchorChanges { target: mediaLoader; anchors.top: parent.top; anchors.left: parent.left } },
+                State { name: "top-center"; AnchorChanges { target: mediaLoader; anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter } },
+                State { name: "top-right"; AnchorChanges { target: mediaLoader; anchors.top: parent.top; anchors.right: parent.right } },
+                State { name: "middle-left"; AnchorChanges { target: mediaLoader; anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left } },
+                State { name: "middle-center"; AnchorChanges { target: mediaLoader; anchors.verticalCenter: parent.verticalCenter; anchors.horizontalCenter: parent.horizontalCenter } },
+                State { name: "middle-right"; AnchorChanges { target: mediaLoader; anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right } },
+                State { name: "bottom-left"; AnchorChanges { target: mediaLoader; anchors.bottom: parent.bottom; anchors.left: parent.left } },
+                State { name: "bottom-center"; AnchorChanges { target: mediaLoader; anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter } },
+                State { name: "bottom-right"; AnchorChanges { target: mediaLoader; anchors.bottom: parent.bottom; anchors.right: parent.right } }
+            ]
+
+            transitions: Transition { AnchorAnim {} }
+
+            sourceComponent: DesktopMedia {
+                wallpaper: behindClock
+                absX: mediaLoader.x
+                absY: mediaLoader.y
+            }
+        }
+
+        Loader {
             id: lyricsLoader
 
             readonly property int lyricsBarZone: Visibilities.bars.get(win.modelData.name)?.exclusiveZone ?? (Tokens.sizes.bar.innerWidth + Math.max(Tokens.padding.small, Config.border.thickness))

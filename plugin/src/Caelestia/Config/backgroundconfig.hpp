@@ -113,6 +113,49 @@ public:
         , m_shadow(new DesktopLyricsShadow(this)) {}
 };
 
+class DesktopMediaBackground : public ConfigObject {
+    Q_OBJECT
+    QML_ANONYMOUS
+
+    CONFIG_PROPERTY(bool, enabled, true)
+    CONFIG_PROPERTY(qreal, opacity, 0.78)
+    CONFIG_PROPERTY(bool, blur, true)
+
+public:
+    explicit DesktopMediaBackground(QObject* parent = nullptr)
+        : ConfigObject(parent) {}
+};
+
+class DesktopMediaShadow : public ConfigObject {
+    Q_OBJECT
+    QML_ANONYMOUS
+
+    CONFIG_PROPERTY(bool, enabled, true)
+    CONFIG_PROPERTY(qreal, opacity, 0.55)
+    CONFIG_PROPERTY(qreal, blur, 0.35)
+
+public:
+    explicit DesktopMediaShadow(QObject* parent = nullptr)
+        : ConfigObject(parent) {}
+};
+
+class DesktopMedia : public ConfigObject {
+    Q_OBJECT
+    QML_ANONYMOUS
+
+    CONFIG_PROPERTY(bool, enabled, false)
+    CONFIG_PROPERTY(qreal, scale, 1.0)
+    CONFIG_PROPERTY(QString, position, QStringLiteral("bottom-left"))
+    CONFIG_SUBOBJECT(DesktopMediaBackground, background)
+    CONFIG_SUBOBJECT(DesktopMediaShadow, shadow)
+
+public:
+    explicit DesktopMedia(QObject* parent = nullptr)
+        : ConfigObject(parent)
+        , m_background(new DesktopMediaBackground(this))
+        , m_shadow(new DesktopMediaShadow(this)) {}
+};
+
 class BackgroundConfig : public ConfigObject {
     Q_OBJECT
     QML_ANONYMOUS
@@ -129,6 +172,7 @@ class BackgroundConfig : public ConfigObject {
     CONFIG_PROPERTY(bool, videoWallpaperMuteOnMedia, false)
     CONFIG_SUBOBJECT(DesktopClock, desktopClock)
     CONFIG_SUBOBJECT(DesktopLyrics, desktopLyrics)
+    CONFIG_SUBOBJECT(DesktopMedia, desktopMedia)
     CONFIG_SUBOBJECT(BackgroundVisualiser, visualiser)
 
 public:
@@ -136,6 +180,7 @@ public:
         : ConfigObject(parent)
         , m_desktopClock(new DesktopClock(this))
         , m_desktopLyrics(new DesktopLyrics(this))
+        , m_desktopMedia(new DesktopMedia(this))
         , m_visualiser(new BackgroundVisualiser(this)) {}
 };
 

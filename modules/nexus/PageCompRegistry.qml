@@ -60,6 +60,9 @@ QtObject {
                     DesktopLyricsPage {}
                 }
                 Component {
+                    DesktopMediaPage {}
+                }
+                Component {
                     VisualiserPage {}
                 }
                 Component {
