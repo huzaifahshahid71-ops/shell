@@ -63,6 +63,9 @@ QtObject {
                     DesktopMediaPage {}
                 }
                 Component {
+                    DesktopWeatherPage {}
+                }
+                Component {
                     VisualiserPage {}
                 }
                 Component {

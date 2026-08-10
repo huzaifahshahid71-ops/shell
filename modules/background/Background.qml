@@ -205,6 +205,56 @@ Variants {
         }
 
         Loader {
+            id: weatherLoader
+
+            readonly property int weatherBarZone: Visibilities.bars.get(win.modelData.name)?.exclusiveZone ?? (Tokens.sizes.bar.innerWidth + Math.max(Tokens.padding.small, Config.border.thickness))
+            readonly property int weatherBaseMargin: Math.round(Tokens.padding.extraLargeIncreased * 1.35)
+
+            asynchronous: true
+            active: Config.background.desktopWeather.enabled
+
+            anchors.margins: weatherBaseMargin
+            anchors.leftMargin: Config.bar.position === "left" ? weatherBaseMargin + weatherBarZone : weatherBaseMargin
+            anchors.rightMargin: Config.bar.position === "right" ? weatherBaseMargin + weatherBarZone : weatherBaseMargin
+            anchors.topMargin: Config.bar.position === "top" ? weatherBaseMargin + weatherBarZone : weatherBaseMargin
+            anchors.bottomMargin: Config.bar.position === "bottom" ? weatherBaseMargin + weatherBarZone : weatherBaseMargin
+
+            anchors.horizontalCenterOffset: {
+                if (Config.bar.position === "left") return weatherBarZone / 2;
+                if (Config.bar.position === "right") return -weatherBarZone / 2;
+                return 0;
+            }
+
+            anchors.verticalCenterOffset: {
+                if (Config.bar.position === "top") return weatherBarZone / 2;
+                if (Config.bar.position === "bottom") return -weatherBarZone / 2;
+                return 0;
+            }
+
+            state: Config.background.desktopWeather.position
+
+            states: [
+                State { name: "top-left"; AnchorChanges { target: weatherLoader; anchors.top: parent.top; anchors.left: parent.left } },
+                State { name: "top-center"; AnchorChanges { target: weatherLoader; anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter } },
+                State { name: "top-right"; AnchorChanges { target: weatherLoader; anchors.top: parent.top; anchors.right: parent.right } },
+                State { name: "middle-left"; AnchorChanges { target: weatherLoader; anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left } },
+                State { name: "middle-center"; AnchorChanges { target: weatherLoader; anchors.verticalCenter: parent.verticalCenter; anchors.horizontalCenter: parent.horizontalCenter } },
+                State { name: "middle-right"; AnchorChanges { target: weatherLoader; anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right } },
+                State { name: "bottom-left"; AnchorChanges { target: weatherLoader; anchors.bottom: parent.bottom; anchors.left: parent.left } },
+                State { name: "bottom-center"; AnchorChanges { target: weatherLoader; anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter } },
+                State { name: "bottom-right"; AnchorChanges { target: weatherLoader; anchors.bottom: parent.bottom; anchors.right: parent.right } }
+            ]
+
+            transitions: Transition { AnchorAnim {} }
+
+            sourceComponent: DesktopWeather {
+                wallpaper: behindClock
+                absX: weatherLoader.x
+                absY: weatherLoader.y
+            }
+        }
+
+        Loader {
             id: mediaLoader
 
             readonly property int mediaBarZone: Visibilities.bars.get(win.modelData.name)?.exclusiveZone ?? (Tokens.sizes.bar.innerWidth + Math.max(Tokens.padding.small, Config.border.thickness))

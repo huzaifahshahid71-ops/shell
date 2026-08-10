@@ -156,6 +156,51 @@ public:
         , m_shadow(new DesktopMediaShadow(this)) {}
 };
 
+class DesktopWeatherBackground : public ConfigObject {
+    Q_OBJECT
+    QML_ANONYMOUS
+
+    CONFIG_PROPERTY(bool, enabled, true)
+    CONFIG_PROPERTY(qreal, opacity, 0.78)
+    CONFIG_PROPERTY(bool, blur, true)
+
+public:
+    explicit DesktopWeatherBackground(QObject* parent = nullptr)
+        : ConfigObject(parent) {}
+};
+
+class DesktopWeatherShadow : public ConfigObject {
+    Q_OBJECT
+    QML_ANONYMOUS
+
+    CONFIG_PROPERTY(bool, enabled, true)
+    CONFIG_PROPERTY(qreal, opacity, 0.55)
+    CONFIG_PROPERTY(qreal, blur, 0.35)
+
+public:
+    explicit DesktopWeatherShadow(QObject* parent = nullptr)
+        : ConfigObject(parent) {}
+};
+
+class DesktopWeather : public ConfigObject {
+    Q_OBJECT
+    QML_ANONYMOUS
+
+    CONFIG_PROPERTY(bool, enabled, false)
+    CONFIG_PROPERTY(qreal, scale, 1.0)
+    CONFIG_PROPERTY(QString, position, QStringLiteral("top-left"))
+    CONFIG_PROPERTY(bool, showDetails, false)
+    CONFIG_PROPERTY(bool, showForecast, false)
+    CONFIG_SUBOBJECT(DesktopWeatherBackground, background)
+    CONFIG_SUBOBJECT(DesktopWeatherShadow, shadow)
+
+public:
+    explicit DesktopWeather(QObject* parent = nullptr)
+        : ConfigObject(parent)
+        , m_background(new DesktopWeatherBackground(this))
+        , m_shadow(new DesktopWeatherShadow(this)) {}
+};
+
 class BackgroundConfig : public ConfigObject {
     Q_OBJECT
     QML_ANONYMOUS
@@ -173,6 +218,7 @@ class BackgroundConfig : public ConfigObject {
     CONFIG_SUBOBJECT(DesktopClock, desktopClock)
     CONFIG_SUBOBJECT(DesktopLyrics, desktopLyrics)
     CONFIG_SUBOBJECT(DesktopMedia, desktopMedia)
+    CONFIG_SUBOBJECT(DesktopWeather, desktopWeather)
     CONFIG_SUBOBJECT(BackgroundVisualiser, visualiser)
 
 public:
@@ -181,6 +227,7 @@ public:
         , m_desktopClock(new DesktopClock(this))
         , m_desktopLyrics(new DesktopLyrics(this))
         , m_desktopMedia(new DesktopMedia(this))
+        , m_desktopWeather(new DesktopWeather(this))
         , m_visualiser(new BackgroundVisualiser(this)) {}
 };
 

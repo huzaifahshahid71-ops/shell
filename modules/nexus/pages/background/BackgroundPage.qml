@@ -36,10 +36,17 @@ PageBase {
         }
 
         NavRow {
+            icon: "partly_cloudy_day"
+            text: qsTr("Desktop weather")
+            subtext: Config.background.desktopWeather.enabled ? qsTr("Enabled") : qsTr("Disabled")
+            onClicked: root.nState.openSubPage(4)
+        }
+
+        NavRow {
             icon: "equalizer"
             text: qsTr("Background visualiser")
             subtext: Config.background.visualiser.enabled ? qsTr("Enabled") : qsTr("Disabled")
-            onClicked: root.nState.openSubPage(4)
+            onClicked: root.nState.openSubPage(5)
         }
 
         NavRow {
@@ -47,7 +54,7 @@ PageBase {
             icon: "pets"
             text: qsTr("Shimeji characters")
             subtext: Config.shimeji.enabled ? qsTr("Enabled") : qsTr("Disabled")
-            onClicked: root.nState.openSubPage(5)
+            onClicked: root.nState.openSubPage(6)
         }
     }
 }
